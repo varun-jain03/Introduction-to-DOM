@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #div {
+            border: 1px solid black;
+            width: fit-content;
+            padding: 100px;
+            margin: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="div">
+        <h1 id="heading">sample text</h1>
+    </div>
+    <input type="text" id="color_input" placeholder="enter color">
+    <input type="text" id="text_input" placeholder="enter text">
+
+    <button id="colorBTN">change color</button>
+    <button id="textBTN">change text</button>
+</body>
+
+</html>
+
+<script>
+    const div = document.getElementById('div');
+    const heading = document.getElementById('heading');
+    const color_input = document.getElementById('color_input');
+    const text_input = document.getElementById('text_input');
+    const colorBTN = document.getElementById('colorBTN');
+    const textBTN = document.getElementById('textBTN');
+
+    function isValidColor(color) {
+        const temp = document.createElement('div');
+        temp.style.color = '';
+        temp.style.color = color;
+        return temp.style.color !== '';
+    }
+
+    colorBTN.addEventListener('click', () => {
+        selectedColor = color_input.value;
+
+        if (isValidColor(selectedColor)) {
+            div.style.backgroundColor = selectedColor;
+        } else {
+            alert('Invalid color value!');
+        }
+    })
+
+    textBTN.addEventListener('click', () => {
+        heading.textContent = text_input.value;
+    })
+
+</script>

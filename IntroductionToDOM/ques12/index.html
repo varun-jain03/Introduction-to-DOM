@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <ul id="ul">
+        <li>item 1</li>
+        <li>item 2</li>
+        <li>item 3</li>
+    </ul>
+    <button id="BTN">add item</button>
+</body>
+
+</html>
+
+<script>
+    const ul = document.getElementById('ul');
+
+    const button = document.getElementById('BTN');
+    let count = 0;
+    button.addEventListener('click', () => {
+        count += 1;
+        const li = document.createElement('li');
+        li.textContent = 'new item';
+
+        if (count % 2 === 1) {
+            li.style.color = 'blue';
+            li.style.fontWeight = 'bold';
+        } else {
+            li.style.color = 'red';
+            li.style.fontStyle = 'italic';
+        }
+
+        ul.append(li);
+    })
+
+</script>
